@@ -10,6 +10,11 @@ import QueryProvider from "@/provider";
 import { Toaster } from "react-hot-toast";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/constants/seo";
 import OnlineOrderingNotice from "@/components/main/online-ordering-notice";
+import { OrderingAvailabilityProvider } from "@/provider/ordering-availability";
+import {
+  getBusinessTimeZone,
+  getServerOrderingAvailability,
+} from "@/lib/ordering-availability.server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -78,6 +83,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const businessTimeZone = getBusinessTimeZone();
+  const initialAvailability = getServerOrderingAvailability();
+
   return (
     <html lang="en">
       <head>
@@ -95,11 +103,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <QueryProvider>
-          <OnlineOrderingNotice />
-          {children}
-          <Toaster />
-        </QueryProvider>
+        <OrderingAvailabilityProvider
+          businessTimeZone={businessTimeZone}
+          initialAvailability={initialAvailability}
+        >
+          <QueryProvider>
+            <OnlineOrderingNotice />
+            {children}
+            <Toaster />
+          </QueryProvider>
+        </OrderingAvailabilityProvider>
       </body>
     </html>
   );

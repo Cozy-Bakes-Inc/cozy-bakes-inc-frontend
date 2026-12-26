@@ -9,6 +9,7 @@ import { useCartProductImages } from "@/hooks/use-cart-product-images";
 import CartContentEmptyState from "./cart-content-empty-state";
 import CartContentItemsList from "./cart-content-items-list";
 import CartContentSummary from "./cart-content-summary";
+import OrderingClosedMessage from "@/components/main/ordering-closed-message";
 
 type CartContentProps = {
   hasToken: boolean;
@@ -27,6 +28,7 @@ export default function CartContent({ hasToken }: CartContentProps) {
   return (
     <section className="bg-background py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <OrderingClosedMessage />
         <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-start">
           {items.length === 0 ? (
             <CartContentEmptyState />

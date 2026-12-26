@@ -1,7 +1,7 @@
-import OnlineOrderingNotice from "@/components/main/online-ordering-notice";
+import CheckoutPaymentPage from "@/components/main/checkout/payment";
 
 function CheckoutPage() {
-  return <OnlineOrderingNotice fullPage />;
+  return <CheckoutPaymentPage />;
 }
 
 export default CheckoutPage;

@@ -21,8 +21,11 @@ import {
   PaymentCashMethod,
   PaymentChannel,
 } from "./types";
+import { useOrderingAvailability } from "@/provider/ordering-availability";
+import OrderingClosedMessage from "@/components/main/ordering-closed-message";
 
 export default function CheckoutPaymentPage() {
+  const orderingAvailability = useOrderingAvailability();
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -64,6 +67,10 @@ export default function CheckoutPaymentPage() {
       { scroll: false },
     );
   }, [pathname, router, searchParams]);
+
+  if (!orderingAvailability.isOpen) {
+    return <OrderingClosedMessage fullPage />;
+  }
 
   return (
     <>

@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ShoppingCart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Counter from "@/components/ui/counter";
@@ -16,12 +17,14 @@ import AddReviewModal from "@/layout/main/site/add-review-modal";
 import { productReviewAPI } from "@/services/mutations";
 import { useCartStore, MAX_CART_ITEM_QUANTITY } from "@/store/cart-store";
 import type { ApiProductItem, ProductPriceOption } from "@/interfaces";
+import { useOrderingAvailability } from "@/provider/ordering-availability";
 
 type ProductDetailsProps = {
   product?: ApiProductItem;
 };
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
+  const orderingAvailability = useOrderingAvailability();
   const productTitle = product?.title ?? "Product";
   const productDescription =
     product?.description ?? "No description available.";
@@ -131,6 +134,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   };
 
   const handleAddToCart = () => {
+    if (!orderingAvailability.isOpen) return;
     const qty = showFlavorPicker ? 1 : quantity;
     // Each pack is a separate line item — give it a unique ID at click time
     const id = isPackMode
@@ -441,11 +445,27 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             <Button
               className="h-auto min-h-11 w-full whitespace-normal rounded-3xl bg-primary px-4 py-3 text-center text-sm font-semibold leading-5 text-white hover:bg-card/90 disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-full sm:px-6"
               onClick={handleAddToCart}
-              disabled
+              disabled={
+                !orderingAvailability.isOpen ||
+                (showFlavorPicker && !isFlavorsComplete)
+              }
             >
-              <CalendarDays className="size-4 shrink-0" />
-              <span>Online ordering available in October 2026</span>
+              {orderingAvailability.isOpen ? (
+                <ShoppingCart className="size-4 shrink-0" />
+              ) : (
+                <CalendarDays className="size-4 shrink-0" />
+              )}
+              <span>
+                {orderingAvailability.isOpen
+                  ? "Add to Cart"
+                  : "Online ordering reopens on Sunday"}
+              </span>
             </Button>
+            {!orderingAvailability.isOpen && (
+              <p className="text-center text-sm leading-6 text-gray">
+                {orderingAvailability.message}
+              </p>
+            )}
           </div>
         </div>
       </div>

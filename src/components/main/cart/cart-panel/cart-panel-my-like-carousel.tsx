@@ -5,11 +5,12 @@ import { Image } from "@/components/ui/app-image";
 import Link from "next/link";
 import type { Swiper as SwiperType } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, ShoppingCart } from "lucide-react";
 
 import { useRecommendedProductsPreview } from "@/hooks";
 import type { ApiProductItem } from "@/interfaces";
 import type { CartItem } from "@/store/cart-store";
+import { useOrderingAvailability } from "@/provider/ordering-availability";
 
 type AddCartItemInput = {
   id: string;
@@ -68,6 +69,7 @@ export default function CartPanelMyLikeCarousel({
   items,
   onAddItem,
 }: CartPanelMyLikeCarouselProps) {
+  const orderingAvailability = useOrderingAvailability();
   const swiperRef = useRef<SwiperType | null>(null);
   const { data, isLoading } = useRecommendedProductsPreview();
   const recommendations = useMemo(
@@ -173,11 +175,17 @@ export default function CartPanelMyLikeCarousel({
                             quantity: 1,
                           })
                         }
-                        disabled
-                        className="flex h-7 cursor-not-allowed items-center gap-1 rounded-xl bg-card/60 px-2.5 text-[11px] font-medium text-white sm:h-8 sm:px-3 sm:text-xs"
+                        disabled={!orderingAvailability.isOpen}
+                        className="flex h-7 items-center gap-1 rounded-xl bg-primary px-2.5 text-[11px] font-medium text-white disabled:cursor-not-allowed disabled:bg-card/60 sm:h-8 sm:px-3 sm:text-xs"
                       >
-                        <CalendarDays className="size-3 shrink-0" />
-                        <span>October 2026</span>
+                        {orderingAvailability.isOpen ? (
+                          <ShoppingCart className="size-3 shrink-0" />
+                        ) : (
+                          <CalendarDays className="size-3 shrink-0" />
+                        )}
+                        <span>
+                          {orderingAvailability.isOpen ? "Add" : "Sunday"}
+                        </span>
                       </button>
                     </div>
                   </div>

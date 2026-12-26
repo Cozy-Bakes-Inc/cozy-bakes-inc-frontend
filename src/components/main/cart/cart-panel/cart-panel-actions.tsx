@@ -12,6 +12,7 @@ import {
 } from "@/lib/utils/checkout";
 import { useCartStore } from "@/store/cart-store";
 import { useDeliveryPickupModalStore } from "@/store/delivery-pickup-modal-store";
+import { useOrderingAvailability } from "@/provider/ordering-availability";
 
 type CartPanelActionsProps = {
   hasToken: boolean;
@@ -81,8 +82,10 @@ function CartPanelActionsContent({
   );
   const closeCart = useCartStore((state) => state.closeCart);
   const { data, isLoading } = useAuthenticatedUser(hasToken);
+  const orderingAvailability = useOrderingAvailability();
 
   const handleCheckout = () => {
+    if (!orderingAvailability.isOpen) return;
     if (!hasToken) {
       const params = new URLSearchParams(searchParams.toString());
       params.set("openLocation", "1");
@@ -125,12 +128,18 @@ function CartPanelActionsContent({
 
       <Button
         onClick={handleCheckout}
-        disabled={hasToken && isLoading}
+        disabled={!orderingAvailability.isOpen || (hasToken && isLoading)}
         className="mt-3 h-12.5 w-full rounded-xl bg-primary text-sm text-white hover:bg-primary/90 sm:text-base"
       >
         Check Out
         <ArrowRight className="size-4" />
       </Button>
+
+      {!orderingAvailability.isOpen && (
+        <p className="mt-2 text-center text-xs leading-5 text-gray">
+          {orderingAvailability.message}
+        </p>
+      )}
 
       <Button
         variant="outline"
