@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
     "/menu",
+    "/online-ordering",
     "/categories",
     "/story",
     "/contact",

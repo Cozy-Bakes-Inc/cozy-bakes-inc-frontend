@@ -6,6 +6,7 @@ import clsx from "clsx";
 
 const links = [
   { href: "/", label: "Home" },
+  { href: "/online-ordering", label: "Online Ordering" },
   { href: "/categories", label: "Our Categories" },
   { href: "/menu", label: "Our Menu" },
   { href: "/story", label: "Our Story" },
@@ -25,7 +26,7 @@ export default function NavLinks({
   return (
     <ul
       className={clsx(
-        mobile ? "flex flex-col gap-2 px-4 py-4" : "flex items-center gap-8",
+        mobile ? "flex flex-col gap-2 px-4 py-4" : "flex items-center gap-5 whitespace-nowrap",
       )}
     >
       {links.map((link) => {

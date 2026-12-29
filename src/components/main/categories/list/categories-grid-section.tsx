@@ -3,10 +3,9 @@
 import { useEffect, useMemo } from "react";
 import CategoryCard from "@/components/ui/category-card";
 import type { SubcategoryItem } from "@/interfaces/main/categories";
-import { Button } from "@/components/ui/button";
+import LoadMoreButton from "@/components/ui/load-more-button";
 import { GridShimmer } from "@/components/ui/shimmer";
 import { useSubcategories } from "@/hooks/api/categories";
-import Loader from "@/components/ui/loader";
 import { CakeSlice, Sparkles } from "lucide-react";
 
 export default function CategoriesGridSection() {
@@ -88,20 +87,11 @@ export default function CategoriesGridSection() {
 
         {hasNextPage ? (
           <div className="mt-10 flex justify-center">
-            <Button
-              type="button"
+            <LoadMoreButton
+              label="Categories"
+              loading={isFetchingNextPage}
               onClick={() => fetchNextPage()}
-              disabled={isFetchingNextPage}
-              className="rounded-full bg-bg-creamy px-6 text-xs font-semibold text-dark hover:bg-bg-creamy/90"
-            >
-              {isFetchingNextPage ? (
-                <>
-                  <Loader /> Loading Categories...
-                </>
-              ) : (
-                "Load More Categories"
-              )}
-            </Button>
+            />
           </div>
         ) : null}
       </div>

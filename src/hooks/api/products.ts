@@ -9,13 +9,14 @@ import {
 } from "@/services/queries";
 import { useCustomInfiniteQuery, useCustomQuery } from "../useCustomQuery";
 
-export function useProductsInfinite(sort: string) {
+export function useProductsInfinite(sort: string, enabled = true) {
   return useCustomInfiniteQuery(
     ["products", "infinite", sort],
     async ({ pageParam = 1 }) => {
       return listProductsInfiniteAPI(sort, pageParam);
     },
     {
+      enabled,
       initialPageParam: 1,
       getNextPageParam: (lastPage) => {
         const pagination = lastPage?.data;

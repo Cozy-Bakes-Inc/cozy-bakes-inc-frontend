@@ -18,7 +18,7 @@ export default function NavbarClient({ hasToken }: NavbarClientProps) {
   const headerRef = useRef<HTMLElement>(null);
 
   useEventListener("resize", () => {
-    if (window.innerWidth >= 1024) setOpen(false);
+    if (window.innerWidth >= 1280) setOpen(false);
   });
 
   useEventListener("scroll", () => {
@@ -50,7 +50,7 @@ export default function NavbarClient({ hasToken }: NavbarClientProps) {
         <div className="flex h-16 items-center justify-between">
           <NavLogo />
 
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <NavLinks />
           </div>
 
@@ -59,7 +59,7 @@ export default function NavbarClient({ hasToken }: NavbarClientProps) {
 
             <Button
               size="icon"
-              className="rounded-md border border-primary bg-background text-primary shadow-none hover:border-secondary hover:bg-background hover:text-secondary lg:hidden"
+              className="rounded-md border border-primary bg-background text-primary shadow-none hover:border-secondary hover:bg-background hover:text-secondary xl:hidden"
               onClick={() => setOpen(!open)}
             >
               <span className="sr-only">Toggle menu</span>
@@ -70,7 +70,7 @@ export default function NavbarClient({ hasToken }: NavbarClientProps) {
       </nav>
 
       {open && (
-        <div className="absolute left-0 top-full w-full border-t bg-background shadow-lg lg:hidden">
+        <div className="absolute left-0 top-full max-h-[70dvh] w-full overflow-y-auto border-t bg-background shadow-lg xl:hidden">
           <NavLinks mobile onNavigate={() => setOpen(false)} />
         </div>
       )}

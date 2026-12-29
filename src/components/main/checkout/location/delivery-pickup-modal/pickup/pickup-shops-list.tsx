@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import LoadMoreButton from "@/components/ui/load-more-button";
 import type { ShopListItem } from "@/interfaces";
 import PickupShopCard from "./pickup-shop-card";
 
@@ -67,14 +67,11 @@ export default function PickupShopsList({
 
       {hasNextPage ? (
         <div className="flex justify-center">
-          <Button
-            type="button"
+          <LoadMoreButton
+            label="Locations"
+            loading={isFetchingNextPage}
             onClick={onShowMore}
-            disabled={isFetchingNextPage}
-            className="rounded-full bg-bg-creamy px-6 text-xs font-semibold text-dark hover:bg-bg-creamy/90"
-          >
-            {isFetchingNextPage ? "Loading shops..." : "Show More Locations"}
-          </Button>
+          />
         </div>
       ) : null}
     </div>

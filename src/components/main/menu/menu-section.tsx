@@ -6,7 +6,7 @@ import { CakeSlice, Download, Sparkles, UtensilsCrossed } from "lucide-react";
 import { Image } from "@/components/ui/app-image";
 import { Shimmer } from "@/components/ui/shimmer";
 import { Button } from "@/components/ui/button";
-import Loader from "@/components/ui/loader";
+import LoadMoreButton from "@/components/ui/load-more-button";
 import { cn } from "@/lib";
 import {
   useAllSubcategories,
@@ -165,20 +165,11 @@ function MenuItemsList({ slug }: { slug: string }) {
 
       {hasNextPage ? (
         <div className="mt-6 flex justify-center">
-          <Button
-            type="button"
+          <LoadMoreButton
+            label="Items"
+            loading={isFetchingNextPage}
             onClick={() => fetchNextPage()}
-            disabled={isFetchingNextPage}
-            className="rounded-full bg-bg-creamy px-6 text-xs font-semibold text-dark hover:bg-bg-creamy/90"
-          >
-            {isFetchingNextPage ? (
-              <>
-                <Loader /> Loading...
-              </>
-            ) : (
-              "Load More Items"
-            )}
-          </Button>
+          />
         </div>
       ) : null}
     </div>

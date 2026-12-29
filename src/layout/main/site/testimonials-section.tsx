@@ -1,6 +1,7 @@
 "use client";
 
-import { type KeyboardEvent, useMemo, useState } from "react";
+import { type KeyboardEvent, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useReviews } from "@/hooks";
 import { TestimonialItem } from "@/interfaces";
@@ -8,6 +9,7 @@ import { containerVariants } from "@/lib";
 import { motion } from "framer-motion";
 import { MessageSquareQuote, MoveRight, Quote, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LoadMoreButton from "@/components/ui/load-more-button";
 import { GridShimmer } from "@/components/ui/shimmer";
 import AddReviewModal from "./add-review-modal";
 
@@ -35,9 +37,32 @@ export default function TestimonialsSection({
   );
   const totalReviews =
     reviewsData?.pages?.[0]?.data?.total ?? testimonials.length;
-  const visibleTestimonials = previewOnly
-    ? testimonials.slice(0, 3)
-    : testimonials;
+  const visibleTestimonials = useMemo(
+    () => (previewOnly ? testimonials.slice(0, 3) : testimonials),
+    [previewOnly, testimonials],
+  );
+  const pathname = usePathname();
+  const reviewsDisabled = reviewsData?.pages.includes(null);
+
+  useEffect(() => {
+    if (
+      process.env.NODE_ENV === "development" &&
+      pathname === "/" &&
+      reviewsData &&
+      !reviewsDisabled
+    ) {
+      console.log("[Home] Reviews", visibleTestimonials);
+    }
+  }, [pathname, reviewsData, reviewsDisabled, visibleTestimonials]);
+
+  if (reviewsDisabled) {
+    return previewOnly ? null : (
+      <p className="px-5 py-20 text-center text-warm-brown">
+        Reviews are currently unavailable.
+      </p>
+    );
+  }
+
   const showExploreMore = previewOnly && totalReviews > 3;
   const toggleReviewExpansion = (reviewId: number) => {
     setExpandedReviewIds((currentReviewIds) => {
@@ -188,14 +213,11 @@ export default function TestimonialsSection({
         <div className="mt-8 flex justify-center">
           <div className="flex flex-col items-center gap-4">
             {!previewOnly && hasNextPage ? (
-              <Button
-                type="button"
+              <LoadMoreButton
+                label="Reviews"
+                loading={isFetchingNextPage}
                 onClick={() => fetchNextPage()}
-                disabled={isFetchingNextPage}
-                className="h-11 rounded-full border border-primary bg-background px-6 text-sm font-semibold text-primary hover:bg-primary/5"
-              >
-                {isFetchingNextPage ? "Loading..." : "Show More"}
-              </Button>
+              />
             ) : null}
 
             {showExploreMore ? (

@@ -4,11 +4,11 @@ import { useMemo } from "react";
 import Link from "next/link";
 import SelectionCard from "@/components/ui/selection-card";
 import { Button } from "@/components/ui/button";
+import LoadMoreButton from "@/components/ui/load-more-button";
 import { GridShimmer } from "@/components/ui/shimmer";
 import type { ApiProductItem } from "@/interfaces";
 import { useProductsBySubcategory } from "@/hooks/api/categories";
 import { useParams } from "next/navigation";
-import Loader from "@/components/ui/loader";
 
 function EmptyProductsState() {
   return (
@@ -149,20 +149,11 @@ export default function CategoryProductsGrid() {
 
         {hasNextPage ? (
           <div className="mt-8 flex justify-center">
-            <Button
-              type="button"
+            <LoadMoreButton
+              label="Products"
+              loading={isFetchingNextPage}
               onClick={() => fetchNextPage()}
-              disabled={isFetchingNextPage}
-              className="rounded-full bg-background px-6 text-xs font-semibold text-dark hover:bg-background/90"
-            >
-              {isFetchingNextPage ? (
-                <>
-                  <Loader /> Loading Products...
-                </>
-              ) : (
-                "Load More Products"
-              )}
-            </Button>
+            />
           </div>
         ) : null}
       </div>

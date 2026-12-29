@@ -8,9 +8,8 @@ import { useOrders } from "@/hooks";
 import type { OrderListItem } from "@/interfaces";
 import { cn } from "@/lib";
 import type { AccountOrderListTab, OrderStatus } from "@/types";
-import { Button } from "@/components/ui/button";
+import LoadMoreButton from "@/components/ui/load-more-button";
 import { AccountOrderCardSkeleton } from "./account-order-skeletons";
-import Loader from "@/components/ui/loader";
 
 const FALLBACK_ORDER_IMAGE = "/images/artisan-sourdough.jpg";
 
@@ -238,21 +237,11 @@ export default function AccountOrdersListPanel({
 
       {hasNextPage ? (
         <div className="flex justify-center pt-2">
-          <Button
-            type="button"
-            variant="outline"
+          <LoadMoreButton
+            label="Orders"
+            loading={isFetchingNextPage}
             onClick={() => fetchNextPage()}
-            disabled={isFetchingNextPage}
-            className="h-11 rounded-full border-primary/20 px-6 text-sm font-medium text-primary hover:bg-primary/5"
-          >
-            {isFetchingNextPage ? (
-              <>
-                <Loader /> Loading...
-              </>
-            ) : (
-              "Load More Orders"
-            )}
-          </Button>
+          />
         </div>
       ) : null}
     </div>

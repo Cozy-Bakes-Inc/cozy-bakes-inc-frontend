@@ -39,7 +39,7 @@ function MarketDaysShimmer() {
 }
 
 export default function Footer() {
-  const { data, isLoading } = useUpcomingMarkets();
+  const { data, isLoading, isError } = useUpcomingMarkets();
   const { data: contactData, isLoading: contactLoading } = useContact();
   const markets = data?.data ?? [];
   const contactSection = contactData?.data?.contact_section;
@@ -154,6 +154,21 @@ export default function Footer() {
             <div className="mt-3 space-y-4 text-sm text-white/70">
               {isLoading ? (
                 <MarketDaysShimmer />
+              ) : markets.length === 0 ? (
+                <div className="max-w-60 space-y-2">
+                  <p className="leading-relaxed">
+                    {isError
+                      ? "We couldn’t load our market dates. Please check back later."
+                      : "No market dates yet. Check back soon to see where we’ll be baking next!"}
+                  </p>
+                  <Link
+                    href="/online-ordering"
+                    className="inline-flex items-center gap-1 font-medium text-white hover:text-primary"
+                  >
+                    Browse this week’s menu
+                    <ChevronsRight aria-hidden size={18} />
+                  </Link>
+                </div>
               ) : (
                 markets.map((market) => (
                   <div key={market.market_name}>
