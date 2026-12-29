@@ -2,7 +2,7 @@ import type { ImageProps } from "next/image";
 
 export const FALLBACK_IMAGE_SRC = "/images/logo.png";
 
-const ALLOWED_REMOTE_IMAGE_HOSTS = new Set(["cozybakesinc.apianca.online"]);
+const IMAGE_HOST = "api.cozybakesinc.com";
 
 export function normalizeImageSrc(
   src: ImageProps["src"] | string | null | undefined,
@@ -23,8 +23,13 @@ export function normalizeImageSrc(
   try {
     const url = new URL(trimmedSrc);
 
-    if (ALLOWED_REMOTE_IMAGE_HOSTS.has(url.hostname)) {
-      return trimmedSrc;
+    if (url.hostname === "cozybakesinc.apianca.online") {
+      url.hostname = IMAGE_HOST;
+    }
+
+    if (url.hostname === IMAGE_HOST) {
+      url.protocol = "https:";
+      return url.href;
     }
   } catch {
     return FALLBACK_IMAGE_SRC;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import CategoryCard from "@/components/ui/category-card";
 import type { SubcategoryItem } from "@/interfaces/main/categories";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,10 @@ export default function CategoriesGridSection() {
     () => data?.pages?.flatMap((page) => page?.data?.data ?? []) ?? [],
     [data],
   );
+
+  useEffect(() => {
+    if (data) console.log("[/categories] Subcategories", subcategories);
+  }, [data, subcategories]);
 
   return (
     <section className="bg-background py-20">

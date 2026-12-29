@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cozybakesinc.apianca.online",
+        hostname: "api.cozybakesinc.com",
         pathname: "/**",
       },
     ],

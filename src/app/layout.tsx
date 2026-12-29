@@ -91,10 +91,10 @@ export default function RootLayout({
       <head>
         <link
           rel="preconnect"
-          href="https://cozybakesinc.apianca.online"
+          href="https://api.cozybakesinc.com"
           crossOrigin="anonymous"
         />
-        <link rel="dns-prefetch" href="https://cozybakesinc.apianca.online" />
+        <link rel="dns-prefetch" href="https://api.cozybakesinc.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
