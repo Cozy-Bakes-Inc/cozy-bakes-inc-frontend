@@ -50,6 +50,13 @@ export function LoginForm({ returnTo }: LoginFormProps) {
       return;
     }
     toast.error(result?.message);
+    if (/^Email not verified\b/i.test(result?.message?.trim() ?? "")) {
+      const params = new URLSearchParams({
+        email: data.email.trim(),
+        returnTo,
+      });
+      router.push(`/verify-otp?${params}`);
+    }
   };
   const rememberMe = useWatch({
     control,
@@ -127,4 +134,3 @@ export function LoginForm({ returnTo }: LoginFormProps) {
     </form>
   );
 }
-

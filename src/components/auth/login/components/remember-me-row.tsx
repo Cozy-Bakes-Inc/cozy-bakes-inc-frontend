@@ -31,7 +31,7 @@ export function RememberMeRow({
         href="/forgot-password"
         className="text-dark text-base leading-6 font-medium"
       >
-        Forget Password ?
+        Forgot Password ?
       </Link>
     </div>
   );

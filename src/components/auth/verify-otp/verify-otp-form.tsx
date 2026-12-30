@@ -17,6 +17,7 @@ import { useQueryClient } from "@tanstack/react-query";
 type VerifyOtpFormProps = {
   email: string;
   flow?: string;
+  returnTo: string;
   canResendCode: boolean;
   timerText: string;
   onResendCode: () => Promise<void>;
@@ -25,6 +26,7 @@ type VerifyOtpFormProps = {
 export function VerifyOtpForm({
   email,
   flow,
+  returnTo,
   canResendCode,
   timerText,
   onResendCode,
@@ -93,7 +95,7 @@ export function VerifyOtpForm({
       await queryClient.invalidateQueries({
         queryKey: ["authenticatedUser"],
       });
-      router.replace("/");
+      router.replace(returnTo);
       return;
     }
     toast.error(result?.message);

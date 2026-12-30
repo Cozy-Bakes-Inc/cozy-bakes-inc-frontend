@@ -1,5 +1,7 @@
 "use client";
 
+import { getReturnPath } from "@/lib/utils/return-path";
+
 import SystemLoader from "@/components/ui/system-loader";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -8,7 +10,7 @@ import { LoginIntro } from "./components/login-intro";
 
 function LoginContent() {
   const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo")?.trim() || "/";
+  const returnTo = getReturnPath(searchParams.get("returnTo"));
 
   return (
     <section className="content-stretch flex flex-col gap-8 items-start justify-center py-2">

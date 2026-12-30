@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { VerifyOtpForm } from "./verify-otp-form";
 import { VerifyOtpIntro } from "./components/verify-otp-intro";
 import { formatTimer } from "@/lib/utils/time";
+import { getReturnPath } from "@/lib/utils/return-path";
 
 const RESEND_TIMER_KEY = "verify_otp_resend_end_at";
 const RESEND_DURATION_SECONDS = 300;
@@ -80,6 +81,7 @@ function VerifyOtpContent() {
       <VerifyOtpForm
         email={email}
         flow={flow}
+        returnTo={getReturnPath(searchParams.get("returnTo"))}
         canResendCode={canResendCode}
         timerText={timerText}
         onResendCode={handleResendCode}
